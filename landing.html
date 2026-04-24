@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Course — Автоматизуй дизайн за 30 днів</title>
+  <meta name="description" content="Вивчи Claude Code і Cursor щоб перетворити дизайн-воркфлоу. Від Figma до коду без рутини.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="navbar__inner" aria-label="Основна навігація">
+
+      <a href="/" class="navbar__logo" aria-label="ClaudeCourse — на головну">
+        <span class="logo__mark" aria-hidden="true">⌘</span>
+        <span class="logo__text">ClaudeCourse</span>
+      </a>
+
+      <ul class="navbar__links" id="navMenu" role="list">
+        <li><a href="#features"    class="nav-link">Програма</a></li>
+        <li><a href="#testimonial" class="nav-link">Відгуки</a></li>
+        <li><a href="#cta"         class="nav-link">Ціна</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Переключити тему"
+          title="Переключити тему"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☀️</span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark"  aria-hidden="true">🌙</span>
+        </button>
+        <a href="#cta" class="btn btn--primary">Почати навчання</a>
+      </div>
+
+      <button
+        class="navbar__burger"
+        id="navBurger"
+        aria-label="Відкрити меню"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════
+         HERO
+    ════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-heading">
+
+      <div class="hero__content">
+        <p class="hero__badge">Новий курс · 2025</p>
+
+        <h1 class="hero__title" id="hero-heading">
+          Автоматизуй дизайн<br>
+          <span class="hero__title-accent">з Claude AI</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Від Figma до коду за лічені хвилини. Вивчи Claude Code і Cursor щоб
+          позбутися рутини та зосередитися на творчому.
+        </p>
+
+        <div class="hero__buttons">
+          <a href="#cta"      class="btn btn--primary btn--lg">Записатися безкоштовно</a>
+          <a href="#features" class="btn btn--ghost   btn--lg">Дивитись програму</a>
+        </div>
+
+        <p class="hero__meta">Вже <strong>1 200+</strong> дизайнерів навчаються разом</p>
+      </div>
+
+      <!-- Зображення-заповнювач: мокап AI-чату -->
+      <div class="hero__visual" aria-hidden="true" role="presentation">
+        <div class="hero__mockup">
+          <div class="mockup__bar">
+            <span class="mockup__dot"></span>
+            <span class="mockup__dot"></span>
+            <span class="mockup__dot"></span>
+          </div>
+          <div class="mockup__body">
+            <div class="mockup__msg mockup__msg--user">
+              Створи картку продукту з hover-ефектом
+            </div>
+            <div class="mockup__msg mockup__msg--ai">
+              <span class="mockup__ai-label">Claude</span>
+              Готово! Картка з shadow, transition і всіма станами:
+            </div>
+            <div class="mockup__code">
+              <span class="code-line"><span class="code-tag">.card</span> {</span>
+              <span class="code-line">  background: <span class="code-val">var(--color-surface)</span>;</span>
+              <span class="code-line">  border-radius: <span class="code-val">var(--radius-xl)</span>;</span>
+              <span class="code-line">  transition: <span class="code-val">transform 150ms ease</span>;</span>
+              <span class="code-line">}</span>
+              <span class="code-line"><span class="code-tag">.card:hover</span> {</span>
+              <span class="code-line">  transform: <span class="code-val">translateY(-4px)</span>;</span>
+              <span class="code-line">}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════
+         FEATURES
+    ════════════════════════════════════ -->
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <h2 class="section-title" id="features-heading">Що ти отримаєш</h2>
+          <p class="section-subtitle">Практичні навички, що одразу застосовуються в роботі</p>
+        </header>
+
+        <ul class="features__grid" role="list">
+
+          <li class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Claude Code</h3>
+            <p class="feature-card__text">
+              Генеруй компоненти, стилі та цілі секції через текстовий запит.
+              Від дизайну до коду без переключення контексту.
+            </p>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                <path d="M4.93 4.93a10 10 0 0 0 0 14.14"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Design Tokens</h3>
+            <p class="feature-card__text">
+              Побудуй систему дизайну з CSS Variables що масштабується.
+              Dark mode, responsive і brand-consistent з першого дня.
+            </p>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Автоматизація</h3>
+            <p class="feature-card__text">
+              Налаштуй воркфлоу що працює поки ти спиш. Cursor + Claude як
+              пара що замінює години ручної рутини.
+            </p>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         TESTIMONIAL
+    ════════════════════════════════════ -->
+    <section class="testimonial" id="testimonial" aria-labelledby="testimonial-heading">
+      <div class="section-inner">
+
+        <h2 class="visually-hidden" id="testimonial-heading">Відгуки студентів</h2>
+
+        <figure class="testimonial__card">
+          <blockquote class="testimonial__quote">
+            <p>
+              Після цього курсу я скоротила час на верстку прототипів вдвічі.
+              Claude Code — це як мати junior-розробника, що завжди доступний
+              і ніколи не втомлюється.
+            </p>
+          </blockquote>
+          <figcaption class="testimonial__author">
+            <div class="testimonial__avatar" aria-hidden="true">ОК</div>
+            <div class="testimonial__info">
+              <strong class="testimonial__name">Олена Коваленко</strong>
+              <span class="testimonial__role">Senior UI Designer · Uklon</span>
+            </div>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         CTA — EMAIL ФОРМА
+    ════════════════════════════════════ -->
+    <section class="cta-section" id="cta" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <div class="cta-section__content">
+
+          <h2 class="cta-section__title" id="cta-heading">
+            Готовий прискорити<br>свій дизайн-воркфлоу?
+          </h2>
+          <p class="cta-section__subtitle">
+            Залишай email — отримай безкоштовний урок та раннє запрошення
+          </p>
+
+          <form
+            class="cta-form"
+            action="#"
+            method="post"
+            novalidate
+            aria-label="Форма реєстрації на курс"
+          >
+            <div class="cta-form__group">
+              <label for="emailInput" class="cta-form__label">
+                Email адреса
+              </label>
+              <div class="cta-form__row">
+                <input
+                  type="email"
+                  id="emailInput"
+                  name="email"
+                  class="cta-form__input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  aria-describedby="emailHint"
+                >
+                <button type="submit" class="btn btn--primary">
+                  Отримати доступ
+                </button>
+              </div>
+              <p class="cta-form__hint" id="emailHint">
+                Без спаму. Відписатися в один клік.
+              </p>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+
+      <div class="footer__brand">
+        <a href="/" class="navbar__logo" aria-label="ClaudeCourse — на головну">
+          <span class="logo__mark" aria-hidden="true">⌘</span>
+          <span class="logo__text">ClaudeCourse</span>
+        </a>
+        <p class="footer__tagline">Дизайн × AI × Автоматизація</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Посилання у підвалі">
+        <ul role="list">
+          <li><a href="#features"    class="footer__link">Програма</a></li>
+          <li><a href="#testimonial" class="footer__link">Відгуки</a></li>
+          <li><a href="#cta"         class="footer__link">Контакт</a></li>
+        </ul>
+        <ul role="list">
+          <li><a href="#" class="footer__link">Умови використання</a></li>
+          <li><a href="#" class="footer__link">Конфіденційність</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 ClaudeCourse. Всі права захищені.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Перемикач теми ──────────────────────────────
+    const html   = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+
+    // Відновлюємо збережену тему
+    const saved = localStorage.getItem('theme');
+    if (saved) html.setAttribute('data-theme', saved);
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      // Якщо тема не встановлена явно — визначаємо за system preference
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current === 'dark' || (!current && systemDark);
+      const next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ── Мобільне меню ───────────────────────────────
+    const burger   = document.getElementById('navBurger');
+    const navLinks = document.getElementById('navMenu');
+
+    burger.addEventListener('click', () => {
+      const isOpen = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!isOpen));
+      navLinks.classList.toggle('navbar__links--open');
+    });
+
+    // Закриваємо меню при кліку на посилання
+    navLinks.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('navbar__links--open');
+      });
+    });
+  </script>
+
+</body>
+</html>

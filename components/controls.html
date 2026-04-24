@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controls Component</title>
+  <style>
+    :root {
+      --color-primary:       #0066FF;
+      --color-primary-hover: #0052CC;
+      --color-primary-focus: #3385FF;
+      --color-text:          #111111;
+      --color-text-muted:    #6b7280;
+      --color-bg:            #ffffff;
+      --color-border:        #d1d5db;
+      --color-border-hover:  #9ca3af;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      color: var(--color-text);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ─── SHARED CONTROL ─── */
+
+    .control {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .control:has(input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .control input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .control input:disabled { cursor: not-allowed; }
+
+    .control input:focus-visible {
+      outline: 3px solid var(--color-primary-focus);
+      outline-offset: 2px;
+    }
+
+    .control__label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      /* оптичне вирівнювання з контролом */
+      padding-top: 1px;
+    }
+
+    .control__desc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    /* ─── CHECKBOX ─── */
+
+    .checkbox input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 4px;
+      background-color: var(--color-bg);
+      position: relative;
+      margin-top: 1px;
+    }
+
+    .checkbox input[type="checkbox"]:hover:not(:disabled) {
+      border-color: var(--color-primary);
+    }
+
+    .checkbox input[type="checkbox"]:checked {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .checkbox input[type="checkbox"]:checked:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+    }
+
+    .checkbox input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px 9px;
+    }
+
+    /* Indeterminate — для вибору «частини» списку */
+    .checkbox input[type="checkbox"]:indeterminate {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .checkbox input[type="checkbox"]:indeterminate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 2'%3E%3Cpath d='M1 1h8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px 2px;
+    }
+
+    /* ─── RADIO ─── */
+
+    .radio input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 50%;
+      background-color: var(--color-bg);
+      position: relative;
+      margin-top: 1px;
+    }
+
+    .radio input[type="radio"]:hover:not(:disabled) {
+      border-color: var(--color-primary);
+    }
+
+    .radio input[type="radio"]:checked {
+      border-color: var(--color-primary);
+    }
+
+    .radio input[type="radio"]:checked:hover:not(:disabled) {
+      border-color: var(--color-primary-hover);
+    }
+
+    .radio input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+    }
+
+    .radio input[type="radio"]:checked:hover:not(:disabled)::after {
+      background-color: var(--color-primary-hover);
+    }
+
+    /* ─── TOGGLE ─── */
+
+    .toggle input[type="checkbox"] {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      background-color: var(--color-border);
+      position: relative;
+      /* вирівнювання треку з першим рядком тексту */
+      margin-top: 0px;
+    }
+
+    .toggle input[type="checkbox"]:hover:not(:disabled) {
+      background-color: var(--color-border-hover);
+    }
+
+    /* Thumb */
+    .toggle input[type="checkbox"]::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle input[type="checkbox"]:checked {
+      background-color: var(--color-primary);
+    }
+
+    .toggle input[type="checkbox"]:checked:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+    }
+
+    .toggle input[type="checkbox"]:checked::after {
+      transform: translateX(20px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ CHECKBOX ══ -->
+  <section>
+    <p class="section-title">Checkbox</p>
+    <div class="group">
+
+      <!-- Standalone -->
+      <label class="control checkbox"><input type="checkbox"></label>
+      <label class="control checkbox"><input type="checkbox" checked></label>
+      <label class="control checkbox"><input type="checkbox" id="indet"></label>
+
+      <!-- З текстом -->
+      <label class="control checkbox">
+        <input type="checkbox">
+        <span class="control__label">Запам'ятати мене</span>
+      </label>
+      <label class="control checkbox">
+        <input type="checkbox" checked>
+        <span class="control__label">Показувати сповіщення</span>
+      </label>
+
+      <!-- З текстом і описом -->
+      <label class="control checkbox">
+        <input type="checkbox">
+        <div>
+          <p class="control__label">Маркетингові листи</p>
+          <p class="control__desc">Отримуйте новини про акції та нові продукти</p>
+        </div>
+      </label>
+      <label class="control checkbox">
+        <input type="checkbox" checked>
+        <div>
+          <p class="control__label">Аналітика використання</p>
+          <p class="control__desc">Допомагає нам покращувати продукт</p>
+        </div>
+      </label>
+
+      <!-- Disabled -->
+      <label class="control checkbox">
+        <input type="checkbox" disabled>
+        <span class="control__label">Недоступно</span>
+      </label>
+      <label class="control checkbox">
+        <input type="checkbox" checked disabled>
+        <span class="control__label">Недоступно (вибрано)</span>
+      </label>
+
+    </div>
+  </section>
+
+  <!-- ══ RADIO ══ -->
+  <section>
+    <p class="section-title">Radio</p>
+    <div class="group">
+
+      <!-- Standalone -->
+      <label class="control radio"><input type="radio" name="s"></label>
+      <label class="control radio"><input type="radio" name="s" checked></label>
+
+      <!-- З текстом -->
+      <label class="control radio">
+        <input type="radio" name="delivery">
+        <span class="control__label">Нова Пошта</span>
+      </label>
+      <label class="control radio">
+        <input type="radio" name="delivery" checked>
+        <span class="control__label">Укрпошта</span>
+      </label>
+
+      <!-- З текстом і описом -->
+      <label class="control radio">
+        <input type="radio" name="plan">
+        <div>
+          <p class="control__label">Базовий план</p>
+          <p class="control__desc">До 5 проєктів, 1 GB сховища</p>
+        </div>
+      </label>
+      <label class="control radio">
+        <input type="radio" name="plan" checked>
+        <div>
+          <p class="control__label">Pro план</p>
+          <p class="control__desc">Необмежені проєкти, 50 GB сховища</p>
+        </div>
+      </label>
+
+      <!-- Disabled -->
+      <label class="control radio">
+        <input type="radio" name="dr" disabled>
+        <span class="control__label">Недоступно</span>
+      </label>
+      <label class="control radio">
+        <input type="radio" name="dr" checked disabled>
+        <span class="control__label">Недоступно (вибрано)</span>
+      </label>
+
+    </div>
+  </section>
+
+  <!-- ══ TOGGLE ══ -->
+  <section>
+    <p class="section-title">Toggle</p>
+    <div class="group">
+
+      <!-- Standalone -->
+      <label class="control toggle"><input type="checkbox"></label>
+      <label class="control toggle"><input type="checkbox" checked></label>
+
+      <!-- З текстом -->
+      <label class="control toggle">
+        <input type="checkbox">
+        <span class="control__label">Темна тема</span>
+      </label>
+      <label class="control toggle">
+        <input type="checkbox" checked>
+        <span class="control__label">Push-сповіщення</span>
+      </label>
+
+      <!-- З текстом і описом -->
+      <label class="control toggle">
+        <input type="checkbox">
+        <div>
+          <p class="control__label">Двофакторна автентифікація</p>
+          <p class="control__desc">Захищає акаунт додатковим кодом при вході</p>
+        </div>
+      </label>
+      <label class="control toggle">
+        <input type="checkbox" checked>
+        <div>
+          <p class="control__label">Автоматичне оновлення</p>
+          <p class="control__desc">Встановлювати оновлення у фоні</p>
+        </div>
+      </label>
+
+      <!-- Disabled -->
+      <label class="control toggle">
+        <input type="checkbox" disabled>
+        <span class="control__label">Недоступно</span>
+      </label>
+      <label class="control toggle">
+        <input type="checkbox" checked disabled>
+        <span class="control__label">Недоступно (увімкнено)</span>
+      </label>
+
+    </div>
+  </section>
+
+  <!-- Indeterminate стан виставляється тільки через JS -->
+  <script>
+    document.getElementById('indet').indeterminate = true;
+  </script>
+
+</body>
+</html>

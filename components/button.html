@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Component</title>
+
+  <!-- 1. Токени дизайн-системи -->
+  <link rel="stylesheet" href="../tokens.css">
+
+  <!-- 2. Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════════════════════════════
+       ANIMATION
+       translate і transform — різні властивості,
+       тому анімація появи не блокує :active scale
+    ════════════════════════════════ */
+    @keyframes btn-enter {
+      from { opacity: 0; translate: 0 8px; }
+      to   { opacity: 1; translate: 0 0;   }
+    }
+
+    /* ════════════════════════════════
+       BASE BUTTON
+    ════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+
+      font-family: var(--font-sans);
+      font-size: var(--text-base);         /* мобільний: 15px */
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-wide);
+      line-height: var(--leading-none);
+      padding: 12px 20px;                  /* мобільний: 12px / 20px */
+      width: 100%;
+      cursor: pointer;
+      white-space: nowrap;
+
+      transition:
+        background-color var(--duration-base) var(--ease-default),
+        border-color     var(--duration-base) var(--ease-default),
+        color            var(--duration-base) var(--ease-default),
+        transform        var(--duration-fast) var(--ease-default);
+    }
+
+    /* Анімація тільки на активних кнопках —
+       fill-mode: both на disabled перекривав би opacity */
+    .btn:not(:disabled) {
+      animation: btn-enter var(--duration-slow) var(--ease-out) both;
+    }
+
+    .btn:hover  { background-color: var(--color-primary-hover); }
+    .btn:active { transform: scale(0.9); }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--color-primary-focus);
+      outline-offset: 3px;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* ════════════════════════════════
+       VARIANTS
+    ════════════════════════════════ */
+    .btn--secondary {
+      background-color: transparent;
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .btn--secondary:hover {
+      background-color: transparent;
+      color: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--color-text-primary);
+      border-color: transparent;
+    }
+    .btn--ghost:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+
+    /* ════════════════════════════════
+       DEMO PAGE
+    ════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg-soft);
+      color: var(--color-text-primary);
+      padding: var(--space-8) var(--space-4);  /* мобільний baseline */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1 {
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-8);
+      color: var(--color-text-secondary);
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 56px repeat(6, 1fr);
+      gap: 1px;
+      background: var(--color-border);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .matrix__head {
+      background: var(--color-surface);
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      line-height: var(--leading-snug);
+    }
+    .matrix__head--col { justify-content: center; text-align: center; }
+    .matrix__head--dis { color: var(--color-text-disabled); }
+    .matrix__cell--dis { background: var(--color-surface); }
+
+    .matrix__cell {
+      background: var(--color-bg-base);
+      padding: var(--space-4) var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .matrix__cell .btn { min-width: 72px; }
+
+    /* ════════════════════════════════
+       STAGGER ANIMATION
+       7 колонок у сітці → активні кнопки на позиціях:
+       9 11 13 | 16 18 20 | 23 25 27 | 30 32 34 | 37 39 41
+    ════════════════════════════════ */
+    :root { --stagger: 60ms; }
+
+    .matrix > :nth-child(9)  .btn { animation-delay: calc(0  * var(--stagger)); }
+    .matrix > :nth-child(11) .btn { animation-delay: calc(1  * var(--stagger)); }
+    .matrix > :nth-child(13) .btn { animation-delay: calc(2  * var(--stagger)); }
+    .matrix > :nth-child(16) .btn { animation-delay: calc(3  * var(--stagger)); }
+    .matrix > :nth-child(18) .btn { animation-delay: calc(4  * var(--stagger)); }
+    .matrix > :nth-child(20) .btn { animation-delay: calc(5  * var(--stagger)); }
+    .matrix > :nth-child(23) .btn { animation-delay: calc(6  * var(--stagger)); }
+    .matrix > :nth-child(25) .btn { animation-delay: calc(7  * var(--stagger)); }
+    .matrix > :nth-child(27) .btn { animation-delay: calc(8  * var(--stagger)); }
+    .matrix > :nth-child(30) .btn { animation-delay: calc(9  * var(--stagger)); }
+    .matrix > :nth-child(32) .btn { animation-delay: calc(10 * var(--stagger)); }
+    .matrix > :nth-child(34) .btn { animation-delay: calc(11 * var(--stagger)); }
+    .matrix > :nth-child(37) .btn { animation-delay: calc(12 * var(--stagger)); }
+    .matrix > :nth-child(39) .btn { animation-delay: calc(13 * var(--stagger)); }
+    .matrix > :nth-child(41) .btn { animation-delay: calc(14 * var(--stagger)); }
+
+    /* ════════════════════════════════
+       DEMO — горизонтальний скрол матриці
+       Потрібен бо 7 колонок не вміщуються на малих екранах
+    ════════════════════════════════ */
+    .matrix-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-lg);
+    }
+
+    .matrix-wrap > .matrix {
+      min-width: 560px;
+      border-radius: 0;
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE — mobile-first
+    ════════════════════════════════ */
+
+    /* Планшет (480px+): ширина auto, padding 10px / 20px */
+    @media (min-width: 480px) {
+      .btn {
+        width: auto;
+        padding: 0.625rem var(--space-5);  /* 10px 20px */
+      }
+
+      body { padding: var(--space-12) var(--space-8); }
+    }
+
+    /* Desktop (768px+): оригінальні токени — без змін */
+    @media (min-width: 768px) {
+      .btn {
+        font-size: var(--text-md);               /* 14px */
+        padding: var(--space-2) var(--space-4);  /* 8px 16px */
+      }
+    }
+
+    /* ════════════════════════════════
+       SIZES — стоять після media queries навмисно:
+       однакова специфічність з .btn, але пізніше
+       в source order → завжди перевизначають responsive padding
+    ════════════════════════════════ */
+    .btn--xs {
+      font-size: var(--text-xs);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-xs);
+    }
+
+    .btn--sm {
+      font-size: var(--text-sm);
+      padding: var(--space-1) var(--space-3);
+    }
+
+    /* md — дефолт, нічого не перевизначаємо */
+
+    .btn--lg {
+      font-size: var(--text-base);
+      padding: var(--space-3) var(--space-6);
+      border-radius: var(--radius-md);
+    }
+
+    .btn--xl {
+      font-size: var(--text-lg);
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-lg);
+    }
+
+    /* У матриці кнопки завжди auto-width — не розтягуються по клітинці */
+    .matrix__cell .btn { width: auto; }
+
+    /* ════════════════════════════════
+       RESPONSIVE PREVIEW
+       Окрема секція поза матрицею — тут .matrix__cell override
+       не діє, тому width:100% на мобільних видно чітко
+    ════════════════════════════════ */
+    .r-preview {
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .r-preview__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .r-preview__label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-disabled);
+    }
+
+    .r-preview__badge {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xs);
+      padding: 2px var(--space-2);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .r-preview__badge--mobile  { color: #e18a00; }
+    .r-preview__badge--tablet  { color: var(--color-primary); }
+    .r-preview__badge--desktop { color: var(--color-success-dark); }
+
+    /* Плавний перехід фону при зміні теми */
+    body {
+      transition:
+        background-color var(--duration-slow) var(--ease-default),
+        color            var(--duration-slow) var(--ease-default);
+    }
+
+    /* ════════════════════════════════
+       THEME TOGGLE
+    ════════════════════════════════ */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-4);
+      right: var(--space-4);
+      z-index: var(--z-sticky);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg-base);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition:
+        background      var(--duration-base) var(--ease-default),
+        border-color    var(--duration-base) var(--ease-default),
+        color           var(--duration-base) var(--ease-default),
+        box-shadow      var(--duration-base) var(--ease-default);
+    }
+
+    .theme-toggle:hover {
+      background: var(--color-bg-soft);
+      border-color: var(--color-border-strong);
+      color: var(--color-text-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* Місяць у light режимі, сонце у dark */
+    .theme-toggle__sun  { display: none;  }
+    .theme-toggle__moon { display: block; }
+
+    :root[data-theme="dark"] .theme-toggle__sun  { display: block; }
+    :root[data-theme="dark"] .theme-toggle__moon { display: none;  }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle__sun  { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle__moon { display: none;  }
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Переключити тему" title="Переключити тему">
+  <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+  <h1>Button Component — Sizes × Variants</h1>
+
+  <!-- RESPONSIVE PREVIEW — кнопка поза матрицею, щоб width:100% на мобільних було видно -->
+  <div class="r-preview">
+    <div class="r-preview__head">
+      <span class="r-preview__label">Responsive</span>
+      <code class="r-preview__badge" id="r-badge">…</code>
+    </div>
+    <button class="btn">Label</button>
+  </div>
+
+  <div class="matrix-wrap">
+  <div class="matrix">
+
+    <!-- Заголовки -->
+    <div class="matrix__head"></div>
+    <div class="matrix__head matrix__head--col">Primary</div>
+    <div class="matrix__head matrix__head--col matrix__head--dis">Disabled</div>
+    <div class="matrix__head matrix__head--col">Secondary</div>
+    <div class="matrix__head matrix__head--col matrix__head--dis">Disabled</div>
+    <div class="matrix__head matrix__head--col">Ghost</div>
+    <div class="matrix__head matrix__head--col matrix__head--dis">Disabled</div>
+
+    <!-- XS -->
+    <div class="matrix__head">XS</div>
+    <div class="matrix__cell"><button class="btn btn--xs">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xs" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--xs btn--secondary">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xs btn--secondary" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--xs btn--ghost">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xs btn--ghost" disabled>Label</button></div>
+
+    <!-- SM -->
+    <div class="matrix__head">SM</div>
+    <div class="matrix__cell"><button class="btn btn--sm">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--sm" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--sm btn--secondary">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--sm btn--secondary" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--sm btn--ghost">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--sm btn--ghost" disabled>Label</button></div>
+
+    <!-- MD -->
+    <div class="matrix__head">MD</div>
+    <div class="matrix__cell"><button class="btn">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--secondary">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--secondary" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--ghost">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--ghost" disabled>Label</button></div>
+
+    <!-- LG -->
+    <div class="matrix__head">LG</div>
+    <div class="matrix__cell"><button class="btn btn--lg">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--lg" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--lg btn--secondary">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--lg btn--secondary" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--lg btn--ghost">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--lg btn--ghost" disabled>Label</button></div>
+
+    <!-- XL -->
+    <div class="matrix__head">XL</div>
+    <div class="matrix__cell"><button class="btn btn--xl">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xl" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--xl btn--secondary">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xl btn--secondary" disabled>Label</button></div>
+    <div class="matrix__cell"><button class="btn btn--xl btn--ghost">Label</button></div>
+    <div class="matrix__cell matrix__cell--dis"><button class="btn btn--xl btn--ghost" disabled>Label</button></div>
+
+  </div>
+  </div>
+
+<script>
+  (function () {
+    var html  = document.documentElement;
+    var btn   = document.getElementById('theme-toggle');
+    var saved = localStorage.getItem('color-theme');
+    if (saved) html.setAttribute('data-theme', saved);
+
+    btn.addEventListener('click', function () {
+      var isDark =
+        html.getAttribute('data-theme') === 'dark' ||
+        (!html.getAttribute('data-theme') &&
+         window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('color-theme', next);
+    });
+  }());
+
+  /* Responsive preview badge — показує поточний брейкпоінт */
+  (function () {
+    var badge = document.getElementById('r-badge');
+
+    function update() {
+      var w = window.innerWidth;
+      badge.className = 'r-preview__badge';
+
+      if (w < 480) {
+        badge.classList.add('r-preview__badge--mobile');
+        badge.textContent = '< 480px · width:100% · padding:12/20 · 15px';
+      } else if (w < 768) {
+        badge.classList.add('r-preview__badge--tablet');
+        badge.textContent = '480–768px · width:auto · padding:10/20 · 15px';
+      } else {
+        badge.classList.add('r-preview__badge--desktop');
+        badge.textContent = '≥ 768px · width:auto · padding:8/16 · 14px';
+      }
+    }
+
+    update();
+    window.addEventListener('resize', update);
+  }());
+</script>
+</body>
+</html>

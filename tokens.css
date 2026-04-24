@@ -1,0 +1,317 @@
+/* ════════════════════════════════════════════════════
+   DESIGN TOKENS
+   Підключати першим, до всіх інших стилів
+════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ──────────────────────────────────────
+     COLOR — PRIMARY
+     Base: #0066FF  hsl(216, 100%, 50%)
+     Light +20% lum → hsl(216, 100%, 70%)
+     Dark  −20% lum → hsl(216, 100%, 30%)
+  ────────────────────────────────────── */
+  --color-primary:       #0066FF;
+  --color-primary-light: #66A3FF;
+  --color-primary-dark:  #003D99;
+
+  /* Hover / focus утиліти (без окремих токенів у споживачів) */
+  --color-primary-hover: #0052CC;   /* −10% lum, для кнопок */
+  --color-primary-focus: #3385FF;   /* для outline */
+
+  /* ──────────────────────────────────────
+     COLOR — BACKGROUND
+  ────────────────────────────────────── */
+  --color-bg-base:  #FFFFFF;   /* основний фон сторінки    */
+  --color-bg-soft:  #F5F4F0;   /* вторинний фон, секції    */
+  --color-bg-dark:  #1A1A18;   /* темна тема, оверлеї      */
+
+  /* ──────────────────────────────────────
+     COLOR — TEXT
+  ────────────────────────────────────── */
+  --color-text-primary:  #1A1A18;  /* заголовки, основний текст */
+  --color-text-secondary: #555555; /* підписи, допоміжний текст */
+  --color-text-muted:    #888888;  /* плейсхолдери, метадані   */
+  --color-text-disabled: #BBBBBB;  /* неактивний стан          */
+
+  /* Текст на темному фоні */
+  --color-text-inverse:  #FFFFFF;
+
+  /* ──────────────────────────────────────
+     COLOR — SEMANTIC
+  ────────────────────────────────────── */
+  --color-success:        #22C55E;
+  --color-success-light:  #DCFCE7;   /* фон бейджа / toast   */
+  --color-success-dark:   #15803D;   /* текст на світлому фоні */
+
+  --color-error:          #EF4444;
+  --color-error-light:    #FEE2E2;
+  --color-error-dark:     #B91C1C;
+
+  --color-warning:        #F59E0B;
+  --color-warning-light:  #FEF3C7;
+  --color-warning-dark:   #B45309;
+
+  /* Інформаційний — похідний від primary */
+  --color-info:           var(--color-primary);
+  --color-info-light:     #DBEAFE;
+  --color-info-dark:      var(--color-primary-dark);
+
+  /* ──────────────────────────────────────
+     COLOR — BORDER / SURFACE
+  ────────────────────────────────────── */
+  --color-border:         #E5E7EB;
+  --color-border-strong:  #D1D5DB;
+  --color-surface:        #F9FAFB;   /* фон карток, панелей    */
+
+  /* ──────────────────────────────────────
+     TYPOGRAPHY — FONT FAMILY
+  ────────────────────────────────────── */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
+
+  /* ──────────────────────────────────────
+     TYPOGRAPHY — FONT SIZE
+  ────────────────────────────────────── */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-md:   0.875rem;   /* 14px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-lg:   1rem;       /* 16px */
+  --text-xl:   1.125rem;   /* 18px */
+  --text-2xl:  1.25rem;    /* 20px */
+  --text-3xl:  1.5rem;     /* 24px */
+  --text-4xl:  1.75rem;    /* 28px */
+  --text-5xl:  2rem;       /* 32px */
+  --text-6xl:  2.5rem;     /* 40px */
+
+  /* ──────────────────────────────────────
+     TYPOGRAPHY — FONT WEIGHT
+  ────────────────────────────────────── */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ──────────────────────────────────────
+     TYPOGRAPHY — LINE HEIGHT
+  ────────────────────────────────────── */
+  --leading-none:    1;
+  --leading-tight:   1.2;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+
+  /* ──────────────────────────────────────
+     TYPOGRAPHY — LETTER SPACING
+  ────────────────────────────────────── */
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.01em;
+  --tracking-wider:    0.05em;
+  --tracking-widest:   0.1em;
+
+  /* ──────────────────────────────────────
+     SPACING
+  ────────────────────────────────────── */
+  --space-1:  0.25rem;   /*  4px */
+  --space-2:  0.5rem;    /*  8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+
+  /* ──────────────────────────────────────
+     BORDER RADIUS
+  ────────────────────────────────────── */
+  --radius-xs: 0.25rem;   /*  4px — теги, бейджі        */
+  --radius-sm: 0.5rem;    /*  8px — поля вводу, кнопки  */
+  --radius-md: 0.625rem;  /* 10px — картки              */
+  --radius-lg: 0.75rem;   /* 12px — модальні вікна      */
+  --radius-xl: 1rem;      /* 16px — великі блоки        */
+  --radius-2xl: 1.5rem;   /* 24px — pill-форми          */
+  --radius-full: 9999px;  /* коло / pill                */
+
+  /* ──────────────────────────────────────
+     SHADOWS
+  ────────────────────────────────────── */
+
+  /* sm — для інпутів, inline-елементів */
+  --shadow-sm:
+    0 1px 2px  rgba(0, 0, 0, 0.06),
+    0 1px 3px  rgba(0, 0, 0, 0.08);
+
+  /* md — для карток, дропдаунів */
+  --shadow-md:
+    0 2px 4px  rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.10);
+
+  /* lg — для модальних вікон, поповерів */
+  --shadow-lg:
+    0 4px 8px  rgba(0, 0, 0, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.14);
+
+  /* Кольорова тінь — акцент під primary-кнопками */
+  --shadow-primary: 0 4px 12px rgba(0, 102, 255, 0.30);
+
+  /* ──────────────────────────────────────
+     TRANSITIONS
+  ────────────────────────────────────── */
+  --duration-fast:   100ms;
+  --duration-base:   150ms;
+  --duration-slow:   200ms;
+  --ease-default:    ease;
+  --ease-out:        ease-out;
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ──────────────────────────────────────
+     Z-INDEX
+  ────────────────────────────────────── */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:   10;    /* картки, hover-стани          */
+  --z-dropdown: 100;   /* дропдауни, тултіпи           */
+  --z-sticky:   200;   /* sticky header                */
+  --z-modal:    300;   /* модальні вікна               */
+  --z-toast:    400;   /* сповіщення поверх модалей    */
+
+}
+
+/* ════════════════════════════════════════════════════
+   DARK MODE
+   Перевизначаємо тільки кольорові та shadow токени.
+   Типографіка, spacing, radius, z-index — незмінні.
+════════════════════════════════════════════════════ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+
+    /* ──────────────────────────────────────
+       PRIMARY
+       Світліший відтінок для контрасту на темному фоні
+    ────────────────────────────────────── */
+    --color-primary:       #66A3FF;   /* blue-400 — читабельний на темному */
+    --color-primary-light: #99C2FF;   /* blue-300 */
+    --color-primary-dark:  #003D99;   /* blue-800 */
+    --color-primary-hover: #3385FF;   /* світліший blue стає hover */
+    --color-primary-focus: #99C2FF;   /* blue-200 — помітний outline */
+
+    /* ──────────────────────────────────────
+       BACKGROUNDS
+       Ієрархія: base найтемніший, soft трохи світліший
+    ────────────────────────────────────── */
+    --color-bg-base:  #111110;   /* майже чорний — основний фон  */
+    --color-bg-soft:  #1A1A18;   /* трохи світліший — секції     */
+    --color-bg-dark:  #0A0A09;   /* найтемніший — оверлеї        */
+
+    /* ──────────────────────────────────────
+       TEXT
+    ────────────────────────────────────── */
+    --color-text-primary:   #F0EFEA;   /* майже білий                */
+    --color-text-secondary: #A09F9A;   /* приглушений                */
+    --color-text-muted:     #6B6A65;   /* слабкий — плейсхолдери     */
+    --color-text-disabled:  #3D3D3A;   /* майже невидимий            */
+    --color-text-inverse:   #1A1A18;   /* темний текст на світлих bg */
+
+    /* ──────────────────────────────────────
+       SEMANTIC
+       Основні кольори стають яскравішими (пастельні → насичені),
+       *-light стають темними підкладками, *-dark — світлим текстом
+    ────────────────────────────────────── */
+    --color-success:        #4ade80;   /* green-400  */
+    --color-success-light:  #052e16;   /* темна підкладка під badge  */
+    --color-success-dark:   #bbf7d0;   /* текст на темній підкладці  */
+
+    --color-error:          #f87171;   /* red-400    */
+    --color-error-light:    #450a0a;
+    --color-error-dark:     #fecaca;
+
+    --color-warning:        #fbbf24;   /* amber-400  */
+    --color-warning-light:  #451a03;
+    --color-warning-dark:   #fde68a;
+
+    --color-info-light:     #1e1b4b;   /* темна підкладка для info   */
+
+    /* ──────────────────────────────────────
+       BORDER / SURFACE
+    ────────────────────────────────────── */
+    --color-border:        #2A2A28;
+    --color-border-strong: #3A3A38;
+    --color-surface:       #242422;   /* фон карток, панелей        */
+
+    /* ──────────────────────────────────────
+       SHADOWS
+       На темному фоні тіні непрозоріші — інакше не видно
+    ────────────────────────────────────── */
+    --shadow-sm:
+      0 1px 2px rgba(0, 0, 0, 0.40),
+      0 1px 3px rgba(0, 0, 0, 0.50);
+
+    --shadow-md:
+      0 2px 4px  rgba(0, 0, 0, 0.40),
+      0 4px 12px rgba(0, 0, 0, 0.55);
+
+    --shadow-lg:
+      0 4px 8px   rgba(0, 0, 0, 0.50),
+      0 12px 32px rgba(0, 0, 0, 0.65);
+
+    /* Кольорова тінь під primary-кнопками (blue) */
+    --shadow-primary: 0 4px 12px rgba(102, 163, 255, 0.35);
+
+  }
+}
+
+/* Явне перемикання темою через JS — дублює media query для всіх системних налаштувань */
+:root[data-theme="dark"] {
+  --color-primary:       #66A3FF;
+  --color-primary-light: #99C2FF;
+  --color-primary-dark:  #003D99;
+  --color-primary-hover: #3385FF;
+  --color-primary-focus: #99C2FF;
+
+  --color-bg-base:  #111110;
+  --color-bg-soft:  #1A1A18;
+  --color-bg-dark:  #0A0A09;
+
+  --color-text-primary:   #F0EFEA;
+  --color-text-secondary: #A09F9A;
+  --color-text-muted:     #6B6A65;
+  --color-text-disabled:  #3D3D3A;
+  --color-text-inverse:   #1A1A18;
+
+  --color-success:        #4ade80;
+  --color-success-light:  #052e16;
+  --color-success-dark:   #bbf7d0;
+
+  --color-error:          #f87171;
+  --color-error-light:    #450a0a;
+  --color-error-dark:     #fecaca;
+
+  --color-warning:        #fbbf24;
+  --color-warning-light:  #451a03;
+  --color-warning-dark:   #fde68a;
+
+  --color-info-light:     #1e1b4b;
+
+  --color-border:        #2A2A28;
+  --color-border-strong: #3A3A38;
+  --color-surface:       #242422;
+
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.40),
+    0 1px 3px rgba(0, 0, 0, 0.50);
+
+  --shadow-md:
+    0 2px 4px  rgba(0, 0, 0, 0.40),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+
+  --shadow-lg:
+    0 4px 8px   rgba(0, 0, 0, 0.50),
+    0 12px 32px rgba(0, 0, 0, 0.65);
+
+  --shadow-primary: 0 4px 12px rgba(102, 163, 255, 0.35);
+}

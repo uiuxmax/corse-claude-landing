@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography System</title>
+
+  <!-- Inter variable font — один запит замість кількох wght -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════
+       TYPOGRAPHY TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      /* Шрифт */
+      --font-sans: 'Inter', system-ui, sans-serif;
+
+      /* ── Scale (px → rem для масштабованості) ── */
+      --text-xs:   0.75rem;   /* 12px */
+      --text-sm:   0.875rem;  /* 14px */
+      --text-base: 1rem;      /* 16px */
+      --text-lg:   1.125rem;  /* 18px */
+      --text-xl:   1.25rem;   /* 20px */
+      --text-2xl:  1.5rem;    /* 24px */
+      --text-3xl:  1.875rem;  /* 30px */
+      --text-4xl:  2.25rem;   /* 36px */
+      --text-5xl:  3rem;      /* 48px */
+
+      /* ── Розміри заголовків ──
+         H1: fluid clamp — 24px на 375px, 48px на 1200px
+         Решта: статичні (зменшуються через media query нижче)   */
+      --h1-size: clamp(1.5rem, 0.82rem + 2.91vw, 3rem);
+      --h2-size: var(--text-4xl);   /* 36px */
+      --h3-size: var(--text-3xl);   /* 30px */
+      --h4-size: var(--text-2xl);   /* 24px */
+      --h5-size: var(--text-xl);    /* 20px */
+      --h6-size: var(--text-lg);    /* 18px */
+
+      /* ── Інтерліньяж ── */
+      --leading-none:    1;
+      --leading-tight:   1.2;
+      --leading-snug:    1.375;
+      --leading-normal:  1.5;
+      --leading-relaxed: 1.625;
+
+      /* ── Трекінг ── */
+      --tracking-tighter: -0.03em;
+      --tracking-tight:   -0.02em;
+      --tracking-normal:   0em;
+      --tracking-wide:     0.01em;
+      --tracking-wider:    0.05em;
+      --tracking-widest:   0.1em;
+
+      /* ── Ваги ── */
+      --weight-regular:  400;
+      --weight-medium:   500;
+      --weight-semibold: 600;
+      --weight-bold:     700;
+
+      /* ── Кольори ── */
+      --color-text:       #111111;
+      --color-text-muted: #6b7280;
+      --color-text-light: #9ca3af;
+      --color-primary:    #0066FF;
+    }
+
+    /* ═══════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: var(--weight-regular);
+      line-height: var(--leading-normal);
+      color: var(--color-text);
+      background: #f5f5f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ═══════════════════════════════════════
+       HEADING STYLES
+    ═══════════════════════════════════════ */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-sans);
+      font-weight: var(--weight-bold);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-text);
+    }
+
+    h1 { font-size: var(--h1-size); letter-spacing: var(--tracking-tighter); }
+    h2 { font-size: var(--h2-size); }
+    h3 { font-size: var(--h3-size); font-weight: var(--weight-semibold); }
+    h4 { font-size: var(--h4-size); font-weight: var(--weight-semibold); }
+    h5 { font-size: var(--h5-size); font-weight: var(--weight-medium); letter-spacing: var(--tracking-normal); }
+    h6 { font-size: var(--h6-size); font-weight: var(--weight-medium); letter-spacing: var(--tracking-normal); }
+
+    /* ═══════════════════════════════════════
+       TEXT UTILITIES
+    ═══════════════════════════════════════ */
+    .text-xl    { font-size: var(--text-xl);   line-height: var(--leading-snug); }
+    .text-lg    { font-size: var(--text-lg);   line-height: var(--leading-snug); }
+    .text-base  { font-size: var(--text-base); line-height: var(--leading-normal); }
+    .text-sm    { font-size: var(--text-sm);   line-height: var(--leading-normal); }
+    .text-xs    { font-size: var(--text-xs);   line-height: var(--leading-normal); }
+
+    /* Спеціальні ролі */
+    .overline {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .label {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .caption {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Модифікатори ваги */
+    .font-regular  { font-weight: var(--weight-regular); }
+    .font-medium   { font-weight: var(--weight-medium); }
+    .font-semibold { font-weight: var(--weight-semibold); }
+    .font-bold     { font-weight: var(--weight-bold); }
+
+    /* Модифікатори кольору */
+    .text-muted   { color: var(--color-text-muted); }
+    .text-light   { color: var(--color-text-light); }
+    .text-primary { color: var(--color-primary); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    /* H1 вже fluid через clamp().
+       H2–H3 зменшуємо на малих екранах. */
+    @media (max-width: 640px) {
+      :root {
+        --h2-size: var(--text-3xl);  /* 36 → 30px */
+        --h3-size: var(--text-2xl);  /* 30 → 24px */
+        --h4-size: var(--text-xl);   /* 24 → 20px */
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       DEMO PAGE LAYOUT
+    ═══════════════════════════════════════ */
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .demo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .demo-label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demo-meta {
+      font-size: 11px;
+      color: var(--color-text-light);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin-top: 2px;
+    }
+
+    p { max-width: 65ch; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ЗАГОЛОВКИ -->
+  <section class="demo-section">
+    <p class="demo-label">Headings</p>
+
+    <div class="demo-row">
+      <h1>Heading H1 — Display</h1>
+      <span class="demo-meta">clamp(24px → 48px) · Bold · tracking -0.03em</span>
+    </div>
+    <div class="demo-row">
+      <h2>Heading H2 — Title</h2>
+      <span class="demo-meta">36px · Bold · tracking -0.02em</span>
+    </div>
+    <div class="demo-row">
+      <h3>Heading H3 — Subtitle</h3>
+      <span class="demo-meta">30px · Semibold · tracking -0.02em</span>
+    </div>
+    <div class="demo-row">
+      <h4>Heading H4 — Section</h4>
+      <span class="demo-meta">24px · Semibold · tracking -0.02em</span>
+    </div>
+    <div class="demo-row">
+      <h5>Heading H5 — Subsection</h5>
+      <span class="demo-meta">20px · Medium · tracking 0</span>
+    </div>
+    <div class="demo-row">
+      <h6>Heading H6 — Label heading</h6>
+      <span class="demo-meta">18px · Medium · tracking 0</span>
+    </div>
+  </section>
+
+  <!-- BODY TEXT -->
+  <section class="demo-section">
+    <p class="demo-label">Body Text</p>
+
+    <div class="demo-row">
+      <p class="text-xl">Text XL — Intro paragraph. Використовується для лідів та коротких вступів до розділів сторінки.</p>
+      <span class="demo-meta">20px · Regular · leading 1.375</span>
+    </div>
+    <div class="demo-row">
+      <p class="text-lg">Text LG — Великий основний текст. Підходить для статей, лонгрідів та контенту де важлива зручність читання.</p>
+      <span class="demo-meta">18px · Regular · leading 1.375</span>
+    </div>
+    <div class="demo-row">
+      <p class="text-base">Text Base — Стандартний основний текст інтерфейсу. Використовується скрізь де немає специфічних вимог до розміру.</p>
+      <span class="demo-meta">16px · Regular · leading 1.5</span>
+    </div>
+    <div class="demo-row">
+      <p class="text-sm">Text SM — Допоміжний текст для підписів, форм, метаданих та вторинної інформації в картках і списках.</p>
+      <span class="demo-meta">14px · Regular · leading 1.5</span>
+    </div>
+    <div class="demo-row">
+      <p class="text-xs">Text XS — Найменший розмір. Для лічильників, тегів, підказок і технічних деталей.</p>
+      <span class="demo-meta">12px · Regular · leading 1.5</span>
+    </div>
+  </section>
+
+  <!-- СПЕЦІАЛЬНІ РОЛІ -->
+  <section class="demo-section">
+    <p class="demo-label">Roles</p>
+
+    <div class="demo-row">
+      <p class="overline">Overline — категорія розділу</p>
+      <span class="demo-meta">12px · Semibold · uppercase · tracking 0.1em</span>
+    </div>
+    <div class="demo-row">
+      <p class="label">Label — підпис поля форми</p>
+      <span class="demo-meta">14px · Medium · tracking 0.01em</span>
+    </div>
+    <div class="demo-row">
+      <p class="caption">Caption — додаткова інформація під зображенням або компонентом, яка уточнює контекст.</p>
+      <span class="demo-meta">12px · Regular · muted · leading 1.625</span>
+    </div>
+  </section>
+
+  <!-- ВАГИ -->
+  <section class="demo-section">
+    <p class="demo-label">Weights</p>
+    <p class="text-lg font-regular">Regular 400 — основний текст</p>
+    <p class="text-lg font-medium">Medium 500 — акценти та підписи</p>
+    <p class="text-lg font-semibold">Semibold 600 — заголовки розділів</p>
+    <p class="text-lg font-bold">Bold 700 — головні заголовки</p>
+  </section>
+
+  <!-- РЕАЛЬНИЙ ПРИКЛАД -->
+  <section class="demo-section">
+    <p class="demo-label">Live Example</p>
+    <article>
+      <p class="overline" style="margin-bottom: 12px">Характеристики товару</p>
+      <h2 style="margin-bottom: 8px">Nike Air Max 270</h2>
+      <p class="text-lg text-muted" style="margin-bottom: 24px">Легкі кросівки для повсякденного носіння з амортизацією Air Max.</p>
+      <h5 style="margin-bottom: 8px">Опис</h5>
+      <p class="text-base" style="margin-bottom: 16px">Підошва Air Max 270 містить найбільше повітряне вікно серед усіх кросівок Nike. Завдяки цьому ви отримуєте неймовірну м'якість при кожному кроці та чудову підтримку стопи.</p>
+      <p class="caption">Артикул: AH8050-002 · Оновлено 23 квітня 2026</p>
+    </article>
+  </section>
+
+</div>
+</body>
+</html>

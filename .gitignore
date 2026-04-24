@@ -1,0 +1,7 @@
+# Claude Code внутрішні налаштування — не публікуємо
+.claude/
+
+# Системні файли
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════
+       GRID TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --grid-cols:        12;
+      --grid-gap:         16px;   /* desktop  ≥ 1200px */
+      --container-max:    1200px;
+      --container-pad:    24px;
+
+      --color-text:       #111111;
+      --color-text-muted: #6b7280;
+      --color-border:     #e5e7eb;
+    }
+
+    /* Tablet 768–1199px */
+    @media (max-width: 1199px) {
+      :root { --grid-gap: 12px; }
+    }
+
+    /* Mobile 480–767px */
+    @media (max-width: 767px) {
+      :root { --grid-gap: 8px; }
+    }
+
+    /* Small mobile < 480px — gap залишається 8px */
+
+    /* ═══════════════════════════════════════
+       CONTAINER
+    ═══════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    /* ═══════════════════════════════════════
+       GRID
+    ═══════════════════════════════════════ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), 1fr);
+      gap: var(--grid-gap);
+    }
+
+    /* ═══════════════════════════════════════
+       COLUMN SPANS — desktop (базові)
+    ═══════════════════════════════════════ */
+    .col-1  { grid-column: span 1; }
+    .col-2  { grid-column: span 2; }
+    .col-3  { grid-column: span 3; }
+    .col-4  { grid-column: span 4; }
+    .col-5  { grid-column: span 5; }
+    .col-6  { grid-column: span 6; }
+    .col-7  { grid-column: span 7; }
+    .col-8  { grid-column: span 8; }
+    .col-9  { grid-column: span 9; }
+    .col-10 { grid-column: span 10; }
+    .col-11 { grid-column: span 11; }
+    .col-12 { grid-column: span 12; }
+
+    /* Старт з певної колонки */
+    .col-start-1  { grid-column-start: 1; }
+    .col-start-2  { grid-column-start: 2; }
+    .col-start-3  { grid-column-start: 3; }
+    .col-start-7  { grid-column-start: 7; }
+    .col-start-10 { grid-column-start: 10; }
+
+    /* ═══════════════════════════════════════
+       COLUMN SPANS — tablet  ≤ 1199px  (.md-)
+    ═══════════════════════════════════════ */
+    @media (max-width: 1199px) {
+      .col-md-1  { grid-column: span 1; }
+      .col-md-2  { grid-column: span 2; }
+      .col-md-3  { grid-column: span 3; }
+      .col-md-4  { grid-column: span 4; }
+      .col-md-6  { grid-column: span 6; }
+      .col-md-8  { grid-column: span 8; }
+      .col-md-9  { grid-column: span 9; }
+      .col-md-12 { grid-column: span 12; }
+    }
+
+    /* ═══════════════════════════════════════
+       COLUMN SPANS — mobile  ≤ 767px  (.sm-)
+    ═══════════════════════════════════════ */
+    @media (max-width: 767px) {
+      .col-sm-1  { grid-column: span 1; }
+      .col-sm-2  { grid-column: span 2; }
+      .col-sm-3  { grid-column: span 3; }
+      .col-sm-4  { grid-column: span 4; }
+      .col-sm-6  { grid-column: span 6; }
+      .col-sm-12 { grid-column: span 12; }
+    }
+
+    /* ═══════════════════════════════════════
+       COLUMN SPANS — small mobile  ≤ 479px  (.xs-)
+    ═══════════════════════════════════════ */
+    @media (max-width: 479px) {
+      .col-xs-12 { grid-column: span 12; }
+      .col-xs-6  { grid-column: span 6; }
+    }
+
+    /* ═══════════════════════════════════════
+       DEMO PAGE STYLES
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: var(--color-text);
+      padding-block: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Підпис секції */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Візуалізація колонок */
+    .col-demo {
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1e40af;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Блоки для реальних прикладів */
+    .block {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .block--accent {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .block p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .block h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Поточний gap — показуємо живе значення */
+    .gap-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      background: #111;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    /* ── Breakpoint ruler ── */
+    .ruler {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ruler__item {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      font-weight: 500;
+    }
+    .ruler__item.active {
+      background: #0066FF;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ BREAKPOINTS ══ -->
+  <div class="container">
+    <p class="section-label">Breakpoints — активний підсвічено</p>
+    <div class="ruler">
+      <span class="ruler__item" id="bp-xl">≥ 1200px · Desktop · gap 16px</span>
+      <span class="ruler__item" id="bp-md">768–1199px · Tablet · gap 12px</span>
+      <span class="ruler__item" id="bp-sm">480–767px · Mobile · gap 8px</span>
+      <span class="ruler__item" id="bp-xs">< 480px · Small · gap 8px</span>
+    </div>
+  </div>
+
+  <!-- ══ 12 КОЛОНОК ══ -->
+  <div class="container">
+    <p class="section-label">12 колонок</p>
+    <div class="grid">
+      <div class="col-1 col-demo">1</div>
+      <div class="col-1 col-demo">2</div>
+      <div class="col-1 col-demo">3</div>
+      <div class="col-1 col-demo">4</div>
+      <div class="col-1 col-demo">5</div>
+      <div class="col-1 col-demo">6</div>
+      <div class="col-1 col-demo">7</div>
+      <div class="col-1 col-demo">8</div>
+      <div class="col-1 col-demo">9</div>
+      <div class="col-1 col-demo">10</div>
+      <div class="col-1 col-demo">11</div>
+      <div class="col-1 col-demo">12</div>
+    </div>
+  </div>
+
+  <!-- ══ ПОШИРЕНІ ПОДІЛИ ══ -->
+  <div class="container">
+    <p class="section-label">Поширені поділи</p>
+    <div class="grid" style="row-gap: calc(var(--grid-gap) * 1)">
+
+      <!-- 12 -->
+      <div class="col-12 col-demo">12</div>
+
+      <!-- 6+6 -->
+      <div class="col-6 col-demo">6</div>
+      <div class="col-6 col-demo">6</div>
+
+      <!-- 4+4+4 -->
+      <div class="col-4 col-demo">4</div>
+      <div class="col-4 col-demo">4</div>
+      <div class="col-4 col-demo">4</div>
+
+      <!-- 3+3+3+3 -->
+      <div class="col-3 col-demo">3</div>
+      <div class="col-3 col-demo">3</div>
+      <div class="col-3 col-demo">3</div>
+      <div class="col-3 col-demo">3</div>
+
+      <!-- 3+9 -->
+      <div class="col-3 col-demo">3</div>
+      <div class="col-9 col-demo">9</div>
+
+      <!-- 4+8 -->
+      <div class="col-4 col-demo">4</div>
+      <div class="col-8 col-demo">8</div>
+
+      <!-- 2+8+2 -->
+      <div class="col-2 col-demo">2</div>
+      <div class="col-8 col-demo">8</div>
+      <div class="col-2 col-demo">2</div>
+    </div>
+  </div>
+
+  <!-- ══ ПРИКЛАД 1: Sidebar + Content ══ -->
+  <div class="container">
+    <p class="section-label">Sidebar (3) + Content (9) → на tablet 4+8 → на mobile стак</p>
+    <div class="grid">
+      <aside class="col-3 col-md-4 col-sm-12 block block--accent">
+        <h3>Sidebar</h3>
+        <p>Фільтри, навігація, метаінформація. На планшеті займає 4 колонки, на мобільному — повну ширину.</p>
+      </aside>
+      <main class="col-9 col-md-8 col-sm-12 block">
+        <h3>Основний контент</h3>
+        <p>Головна область. На desktop 9 колонок, на tablet 8, на mobile розтягується на всю ширину під sidebar.</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══ ПРИКЛАД 2: Картки ══ -->
+  <div class="container">
+    <p class="section-label">Картки: 4+4+4 → на tablet 6+6 → на mobile 12</p>
+    <div class="grid">
+      <div class="col-4 col-md-6 col-sm-12 block">
+        <h3>Картка 1</h3>
+        <p>Desktop: 3 в ряд. Tablet: 2 в ряд. Mobile: 1 в ряд.</p>
+      </div>
+      <div class="col-4 col-md-6 col-sm-12 block">
+        <h3>Картка 2</h3>
+        <p>Один клас на елемент для кожного breakpoint — без медіа-запитів у HTML.</p>
+      </div>
+      <div class="col-4 col-md-6 col-sm-12 block">
+        <h3>Картка 3</h3>
+        <p>Gap автоматично змінюється через CSS-змінну на кожному breakpoint.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ПРИКЛАД 3: Асиметрія ══ -->
+  <div class="container">
+    <p class="section-label">Асиметричний лейаут: 2 + 7 + 3</p>
+    <div class="grid">
+      <div class="col-2 col-md-12 col-sm-12 block block--accent">
+        <h3>Мітки</h3>
+        <p>Вузька ліва колонка.</p>
+      </div>
+      <div class="col-7 col-md-8 col-sm-12 block">
+        <h3>Текстовий блок</h3>
+        <p>Широка центральна зона для контенту. Оптимальна довжина рядка — ~65–75 символів.</p>
+      </div>
+      <div class="col-3 col-md-4 col-sm-12 block block--accent">
+        <h3>Aside</h3>
+        <p>Допоміжна інформація.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Підсвічуємо активний breakpoint */
+    function updateRuler() {
+      const w = window.innerWidth;
+      document.getElementById('bp-xl').classList.toggle('active', w >= 1200);
+      document.getElementById('bp-md').classList.toggle('active', w >= 768 && w < 1200);
+      document.getElementById('bp-sm').classList.toggle('active', w >= 480 && w < 768);
+      document.getElementById('bp-xs').classList.toggle('active', w < 480);
+    }
+    updateRuler();
+    window.addEventListener('resize', updateRuler);
+  </script>
+
+</body>
+</html>

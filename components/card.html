@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Component</title>
+
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════════════════════════════
+       SKELETON SHIMMER
+    ════════════════════════════════ */
+    @keyframes shimmer {
+      from { background-position: -200% center; }
+      to   { background-position:  200% center; }
+    }
+
+    /* ════════════════════════════════
+       CARD — BASE
+    ════════════════════════════════ */
+    .card {
+      width: 100%;
+      background: var(--color-bg-base);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform     var(--duration-base) var(--ease-default),
+        box-shadow    var(--duration-base) var(--ease-default),
+        border-color  var(--duration-base) var(--ease-default);
+    }
+
+    /* ════════════════════════════════
+       STATE — HOVER (CSS + .card--hover для switcher)
+    ════════════════════════════════ */
+    .card:hover,
+    .card--hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ════════════════════════════════
+       CARD — MEDIA (область зображення)
+    ════════════════════════════════ */
+    .card__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-primary) 6%, var(--color-bg-soft)) 0%,
+        var(--color-bg-soft) 100%
+      );
+      overflow: hidden;
+    }
+
+    /* Іконка-заглушка замість фото */
+    .card__placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-border-strong);
+    }
+
+    /* ════════════════════════════════
+       CARD — BODY
+    ════════════════════════════════ */
+    .card__body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .card__title {
+      font-family: var(--font-sans);
+      font-size: var(--text-md);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      line-height: var(--leading-snug);
+    }
+
+    .card__desc {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: var(--leading-normal);
+    }
+
+    /* ════════════════════════════════
+       CARD — FOOTER
+    ════════════════════════════════ */
+    .card__footer {
+      padding: var(--space-3) var(--space-4) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card__price {
+      font-family: var(--font-sans);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--color-text-primary);
+    }
+
+    .card__btn {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-primary);
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: var(--space-2) var(--space-3);
+      cursor: pointer;
+      transition: background var(--duration-base) var(--ease-default);
+    }
+
+    .card__btn:hover {
+      background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    }
+
+    .card__btn:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* ════════════════════════════════
+       STATE — SELECTED (синя рамка + чекмарк)
+    ════════════════════════════════ */
+    .card--selected {
+      border-color: var(--color-primary);
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent),
+        var(--shadow-sm);
+    }
+
+    .card--selected:hover,
+    .card--selected.card--hover {
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent),
+        var(--shadow-md);
+    }
+
+    /* Чекмарк-бейдж у куті медіа */
+    .card__check {
+      display: none;
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-3);
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      border-radius: var(--radius-full);
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card--selected .card__check {
+      display: flex;
+    }
+
+    /* ════════════════════════════════
+       STATE — LOADING (скелетон)
+    ════════════════════════════════ */
+    .skeleton {
+      background: linear-gradient(
+        90deg,
+        var(--color-bg-soft)     25%,
+        var(--color-border)      50%,
+        var(--color-bg-soft)     75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: var(--radius-xs);
+    }
+
+    /* Медіа-зона стає шиммером */
+    .card--loading .card__media {
+      background: linear-gradient(
+        90deg,
+        var(--color-bg-soft)  25%,
+        var(--color-border)   50%,
+        var(--color-bg-soft)  75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 0;
+    }
+
+    .card--loading .card__placeholder { display: none; }
+
+    /* Реальний контент приховуємо */
+    .card--loading .card__title,
+    .card--loading .card__desc,
+    .card--loading .card__price,
+    .card--loading .card__btn { display: none; }
+
+    /* Скелетон-рядки — приховані за замовчуванням */
+    .card__skel { display: none; }
+
+    /* В loading-стані показуємо */
+    .card--loading .card__skel { display: block; }
+
+    .card__skel--title { width: 72%; height: 16px; margin-bottom: var(--space-1); }
+    .card__skel--desc  { width: 90%; height: 13px; }
+
+    /* Скелетон у футері */
+    .card__skel--price { width: 64px; height: 20px; }
+    .card__skel--btn   { width: 72px; height: 32px; border-radius: var(--radius-sm); }
+
+    .card--loading .card__footer { align-items: center; }
+
+    /* ════════════════════════════════
+       STATE — EMPTY (порожній стан)
+    ════════════════════════════════ */
+    .card--empty {
+      border-style: dashed;
+    }
+
+    .card--empty .card__media,
+    .card--empty .card__body,
+    .card--empty .card__footer { display: none; }
+
+    .card__empty {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+    }
+
+    .card--empty .card__empty { display: flex; }
+
+    .card__empty-icon {
+      color: var(--color-border-strong);
+    }
+
+    .card__empty-title {
+      font-family: var(--font-sans);
+      font-size: var(--text-md);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-secondary);
+    }
+
+    .card__empty-hint {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: var(--leading-normal);
+    }
+
+    /* ════════════════════════════════
+       DEMO PAGE
+    ════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg-soft);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      padding: var(--space-8) var(--space-4);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 480px) {
+      body { padding: var(--space-12) var(--space-6); }
+      .card { width: 280px; }
+    }
+
+    .demo {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .demo__title {
+      font-size: var(--text-5xl);
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-tight);
+      margin-bottom: var(--space-1);
+    }
+
+    .demo__subtitle {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .demo__section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .demo__state {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-disabled);
+    }
+
+    .demo__card {
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-4);
+    }
+
+    /* ════════════════════════════════
+       SWITCHER — перемикач стейтів
+    ════════════════════════════════ */
+    .switcher {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .switcher__btn {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-wide);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background: transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition:
+        background     var(--duration-base) var(--ease-default),
+        border-color   var(--duration-base) var(--ease-default),
+        color          var(--duration-base) var(--ease-default);
+    }
+
+    .switcher__btn:hover {
+      border-color: var(--color-border-strong);
+      color: var(--color-text-primary);
+    }
+
+    .switcher__btn:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .switcher__btn.is-active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Плавний перехід фону при зміні теми */
+    body {
+      transition:
+        background-color var(--duration-slow) var(--ease-default),
+        color            var(--duration-slow) var(--ease-default);
+    }
+
+    /* ════════════════════════════════
+       THEME TOGGLE
+    ════════════════════════════════ */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-4);
+      right: var(--space-4);
+      z-index: var(--z-sticky);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg-base);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition:
+        background      var(--duration-base) var(--ease-default),
+        border-color    var(--duration-base) var(--ease-default),
+        color           var(--duration-base) var(--ease-default),
+        box-shadow      var(--duration-base) var(--ease-default);
+    }
+
+    .theme-toggle:hover {
+      background: var(--color-bg-soft);
+      border-color: var(--color-border-strong);
+      color: var(--color-text-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle__sun  { display: none;  }
+    .theme-toggle__moon { display: block; }
+
+    :root[data-theme="dark"] .theme-toggle__sun  { display: block; }
+    :root[data-theme="dark"] .theme-toggle__moon { display: none;  }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle__sun  { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle__moon { display: none;  }
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Переключити тему" title="Переключити тему">
+  <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="demo">
+
+  <header>
+    <h1 class="demo__title">Card</h1>
+    <p class="demo__subtitle">Всі стани компонента</p>
+  </header>
+
+  <!-- INTERACTIVE SWITCHER -->
+  <div class="demo__section">
+    <span class="demo__state">Інтерактивно</span>
+    <div class="demo__card">
+      <div class="switcher" role="group" aria-label="Перемикач стану">
+        <button class="switcher__btn is-active" data-state="default">Default</button>
+        <button class="switcher__btn" data-state="hover">Hover</button>
+        <button class="switcher__btn" data-state="selected">Selected</button>
+        <button class="switcher__btn" data-state="loading">Loading</button>
+        <button class="switcher__btn" data-state="empty">Empty</button>
+      </div>
+
+      <div class="card" id="live-card">
+        <div class="card__media">
+          <div class="card__placeholder" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 26l9-7 7 5.5 5-3.5 11 7" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card__check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card__body">
+          <!-- скелетон-рядки (тільки в loading) -->
+          <div class="card__skel card__skel--title skeleton"></div>
+          <div class="card__skel card__skel--desc skeleton"></div>
+          <!-- реальний контент -->
+          <h3 class="card__title">Бездротові навушники Pro</h3>
+          <p class="card__desc">Активне шумоподавлення, 30 год роботи</p>
+        </div>
+
+        <div class="card__footer">
+          <!-- скелетон у футері (тільки в loading) -->
+          <div class="card__skel card__skel--price skeleton"></div>
+          <div class="card__skel card__skel--btn skeleton"></div>
+          <!-- реальний контент -->
+          <span class="card__price">₴8 499</span>
+          <button class="card__btn">Додати</button>
+        </div>
+
+        <!-- порожній стан (тільки в empty) -->
+        <div class="card__empty">
+          <div class="card__empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 22h8l3 4h6l3-4h8" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 22V12a2 2 0 012-2h15a2 2 0 012 2v10" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M6 22v6a2 2 0 002 2h24a2 2 0 002-2v-6" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="card__empty-title">Нічого не знайдено</p>
+          <p class="card__empty-hint">Спробуйте змінити<br>параметри пошуку</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEFAULT -->
+  <div class="demo__section">
+    <span class="demo__state">Default</span>
+    <div class="demo__card">
+      <div class="card">
+        <div class="card__media">
+          <div class="card__placeholder" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 26l9-7 7 5.5 5-3.5 11 7" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Бездротові навушники Pro</h3>
+          <p class="card__desc">Активне шумоподавлення, 30 год роботи</p>
+        </div>
+        <div class="card__footer">
+          <span class="card__price">₴8 499</span>
+          <button class="card__btn">Додати</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOVER -->
+  <div class="demo__section">
+    <span class="demo__state">Hover — підняття</span>
+    <div class="demo__card">
+      <div class="card card--hover">
+        <div class="card__media">
+          <div class="card__placeholder" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 26l9-7 7 5.5 5-3.5 11 7" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Бездротові навушники Pro</h3>
+          <p class="card__desc">Активне шумоподавлення, 30 год роботи</p>
+        </div>
+        <div class="card__footer">
+          <span class="card__price">₴8 499</span>
+          <button class="card__btn">Додати</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTED -->
+  <div class="demo__section">
+    <span class="demo__state">Selected — синя рамка</span>
+    <div class="demo__card">
+      <div class="card card--selected">
+        <div class="card__media">
+          <div class="card__placeholder" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 26l9-7 7 5.5 5-3.5 11 7" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card__check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Бездротові навушники Pro</h3>
+          <p class="card__desc">Активне шумоподавлення, 30 год роботи</p>
+        </div>
+        <div class="card__footer">
+          <span class="card__price">₴8 499</span>
+          <button class="card__btn">Вибрано</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="demo__section">
+    <span class="demo__state">Loading — скелетон</span>
+    <div class="demo__card">
+      <div class="card card--loading">
+        <div class="card__media"></div>
+        <div class="card__body">
+          <div class="card__skel card__skel--title skeleton"></div>
+          <div class="card__skel card__skel--desc skeleton"></div>
+        </div>
+        <div class="card__footer">
+          <div class="card__skel card__skel--price skeleton"></div>
+          <div class="card__skel card__skel--btn skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY -->
+  <div class="demo__section">
+    <span class="demo__state">Empty — порожній стан</span>
+    <div class="demo__card">
+      <div class="card card--empty">
+        <div class="card__empty">
+          <div class="card__empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 22h8l3 4h6l3-4h8" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 22V12a2 2 0 012-2h15a2 2 0 012 2v10" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M6 22v6a2 2 0 002 2h24a2 2 0 002-2v-6" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="card__empty-title">Нічого не знайдено</p>
+          <p class="card__empty-hint">Спробуйте змінити<br>параметри пошуку</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var html  = document.documentElement;
+    var btn   = document.getElementById('theme-toggle');
+    var saved = localStorage.getItem('color-theme');
+    if (saved) html.setAttribute('data-theme', saved);
+
+    btn.addEventListener('click', function () {
+      var isDark =
+        html.getAttribute('data-theme') === 'dark' ||
+        (!html.getAttribute('data-theme') &&
+         window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('color-theme', next);
+    });
+  }());
+</script>
+
+<script>
+  (function () {
+    var card = document.getElementById('live-card');
+    var btns = document.querySelectorAll('.switcher__btn');
+
+    var ALL = ['card--hover', 'card--selected', 'card--loading', 'card--empty'];
+
+    var CONFIG = {
+      default:  { classes: [] },
+      hover:    { classes: ['card--hover'] },
+      selected: { classes: ['card--selected'] },
+      loading:  { classes: ['card--loading'] },
+      empty:    { classes: ['card--empty'] },
+    };
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cfg = CONFIG[btn.dataset.state];
+
+        btns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+
+        card.classList.remove.apply(card.classList, ALL);
+        cfg.classes.forEach(function (c) { card.classList.add(c); });
+      });
+    });
+  }());
+</script>
+</body>
+</html>
